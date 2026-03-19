@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ハムスターお世話ゲーム</title>
+<style>
+body {
+  font-family: sans-serif;
+  text-align: center;
+  background: #fff4e6;
+}
+
+h1 {
+  background: #f7c59f;
+  padding: 10px;
+}
+
+#hamster {
+  font-size: 80px;
+  margin: 20px;
+}
+
+.status {
+  margin: 10px;
+}
+
+button {
+  margin: 5px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 10px;
+  background: #f4a261;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e76f51;
+}
+
+.bar {
+  width: 200px;
+  height: 20px;
+  background: #ddd;
+  margin: 5px auto;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: #2a9d8f;
+  width: 50%;
+}
+</style>
+</head>
+<body>
+
+<h1>🐹 ハムスターお世話ゲーム 🐹</h1>
+
+<div id="hamster">🐹</div>
+
+<div class="status">
+  おなか
+  <div class="bar"><div id="hunger" class="fill"></div></div>
+</div>
+
+<div class="status">
+  きれいさ
+  <div class="bar"><div id="clean" class="fill"></div></div>
+</div>
+
+<div class="status">
+  たのしさ
+  <div class="bar"><div id="fun" class="fill"></div></div>
+</div>
+
+<button onclick="feed()">餌やり</button>
+<button onclick="cleanUp()">掃除</button>
+<button onclick="walk()">散歩</button>
+
+<p id="message"></p>
+
+<script>
+let hunger = 50;
+let clean = 50;
+let fun = 50;
+
+function update() {
+  document.getElementById("hunger").style.width = hunger + "%";
+  document.getElementById("clean").style.width = clean + "%";
+  document.getElementById("fun").style.width = fun + "%";
+}
+
+function feed() {
+  hunger = Math.min(100, hunger + 20);
+  document.getElementById("message").textContent = "いっぱい食べた！";
+  update();
+}
+
+function cleanUp() {
+  clean = Math.min(100, clean + 20);
+  document.getElementById("message").textContent = "きれいになった！";
+  update();
+}
+
+function walk() {
+  fun = Math.min(100, fun + 20);
+  document.getElementById("message").textContent = "楽しかった！";
+  update();
+}
+
+function decrease() {
+  hunger = Math.max(0, hunger - 2);
+  clean = Math.max(0, clean - 1);
+  fun = Math.max(0, fun - 2);
+
+  if (hunger === 0 || clean === 0 || fun === 0) {
+    document.getElementById("message").textContent = "ハムスターが元気ない…";
+  }
+
+  update();
+}
+
+setInterval(decrease, 1000);
+update();
+</script>
+
+</body>
+</html>
